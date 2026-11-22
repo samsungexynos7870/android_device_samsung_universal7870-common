@@ -279,7 +279,7 @@ $(call soong_config_set,lineage_health,fast_charge_value_fast_charge,0)
 $(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,false)
 $(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
 
-# Touch
+# Touch features - AIDL
 PRODUCT_PACKAGES += \
     vendor.lineage.touch-service.samsung
 
