@@ -279,12 +279,6 @@ $(call soong_config_set,lineage_health,fast_charge_value_fast_charge,0)
 $(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,false)
 $(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
 
-# Touch features - AIDL
-ifneq ($(TARGET_USES_DEVICE_TOUCH_AIDL),true)
-PRODUCT_PACKAGES += \
-    vendor.lineage.touch-service.universal7870
-endif
-
 # FlipFlap
 PRODUCT_PACKAGES += \
     FlipFlap
