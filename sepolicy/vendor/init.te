@@ -184,3 +184,5 @@ allow init hidl_base_hwservice:hwservice_manager add;
 # allow init hal_drm_hwservice:hwservice_manager add;
 
 unix_socket_connect(init, property, rild)
+
+allow init super_block_device:blk_file relabelto;
