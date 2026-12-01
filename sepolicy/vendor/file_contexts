@@ -246,3 +246,6 @@
 # Widevine key provisioning (a6lte blobs)
 /(vendor|system/vendor)/bin/vendor\.samsung\.hardware\.security\.widevine\.keyprovisioning@1\.0-service u:object_r:hal_wvkprov_default_exec:s0
 /(vendor|system/vendor)/bin/wvkprov                u:object_r:wvkprov_exec:s0
+
+# AIDL thermal HAL.
+/(vendor|system/vendor)/bin/hw/android\.hardware\.thermal-service\.universal7870 u:object_r:hal_thermal_default_exec:s0

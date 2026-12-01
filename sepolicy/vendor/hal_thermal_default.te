@@ -1,9 +1,22 @@
-allow hal_thermal_default self:netlink_kobject_uevent_socket read;
+# Allow the AIDL thermal service to use Binder.
+binder_use(hal_thermal_default)
 
-
-allow hal_thermal_default sysfs_thermal:dir search;
+# Thermal class links and zone/cooling-device discovery.
+allow hal_thermal_default sysfs_thermal:lnk_file read;
+allow hal_thermal_default sysfs_thermal:dir r_dir_perms;
 allow hal_thermal_default sysfs_thermal:file r_file_perms;
-
-# virtual
 allow hal_thermal_default sysfs_virtual:dir r_dir_perms;
 allow hal_thermal_default sysfs_virtual:file rw_file_perms;
+
+# Read the AP thermistor; CPU limits use the per-cluster cpufreq policy.
+r_dir_file(hal_thermal_default, sysfs_ap_thermal)
+allow hal_thermal_default sysfs_ap_thermal:lnk_file read;
+allow hal_thermal_default sysfs_sec:dir search;
+allow hal_thermal_default sysfs_devices_system_cpu:dir search;
+allow hal_thermal_default sysfs_devices_system_cpu:file rw_file_perms;
+
+# Battery temperature and framework interactivity select the charging policy.
+allow hal_thermal_default sysfs_battery:dir search;
+allow hal_thermal_default sysfs_battery:lnk_file read;
+allow hal_thermal_default sysfs_battery_thermal:file rw_file_perms;
+get_prop(hal_thermal_default, vendor_thermal_state_prop)
