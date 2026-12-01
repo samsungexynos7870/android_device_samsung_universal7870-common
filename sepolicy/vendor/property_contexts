@@ -47,3 +47,6 @@ vendor.wlan.               u:object_r:vendor_wlan_prop:s0
 persist.sys.swapoff     u:object_r:sswap_prop:s0
 
 
+
+# Power HAL interactivity flag read by the Thermal HAL.
+vendor.universal7870.interactive         u:object_r:vendor_thermal_state_prop:s0 exact bool

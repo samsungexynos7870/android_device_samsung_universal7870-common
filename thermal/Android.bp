@@ -1,0 +1,16 @@
+cc_binary {
+    name: "android.hardware.thermal-service.universal7870",
+    vendor: true,
+    cpp_std: "c++17",
+    relative_install_path: "hw",
+    init_rc: ["thermal.rc"],
+    vintf_fragments: ["thermal.xml"],
+    srcs: ["ApThermalPolicy.cpp", "Thermal.cpp", "service.cpp"],
+    shared_libs: [
+        "android.hardware.thermal-V2-ndk",
+        "libbase",
+        "libbinder_ndk",
+        "liblog",
+    ],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}

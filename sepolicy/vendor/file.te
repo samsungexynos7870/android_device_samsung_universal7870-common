@@ -51,6 +51,10 @@ type sysfs_mm_vmscan_mem_boost_mode, fs_type, sysfs_type, mlstrustedobject;
 type sysfs_mmc_host, fs_type, sysfs_type, mlstrustedobject;
 type sysfs_model_info, fs_type, sysfs_type, mlstrustedobject;
 
+# AP and battery temperature inputs used by the thermal HAL.
+type sysfs_ap_thermal, fs_type, sysfs_type;
+type sysfs_battery_thermal, fs_type, sysfs_type;
+
 ### data types
 type nfc_vendor_data_file, data_file_type, file_type;
 type gk_vendor_data_file, file_type, data_file_type;

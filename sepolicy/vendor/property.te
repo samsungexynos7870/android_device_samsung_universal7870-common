@@ -24,3 +24,6 @@ vendor_internal_prop(clatd_radio_prop)
 
 # audio
 vendor_internal_prop(vendor_audio_prop);
+
+# Vendor interactivity flag read by the thermal HAL.
+vendor_internal_prop(vendor_thermal_state_prop)

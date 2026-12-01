@@ -107,3 +107,11 @@ genfscon sysfs /devices/12800000.mfc0/video4linux   u:object_r:sysfs_v4l:s0
 genfscon sysfs /devices/13550000.dwmmc1/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/net/wlan0 u:object_r:sysfs_net:s0
 
 
+
+# AP thermistor used for the thermal skin estimate.
+genfscon sysfs /devices/virtual/sec/sec-ap-thermistor u:object_r:sysfs_ap_thermal:s0
+genfscon sysfs /class/sec/sec-ap-thermistor u:object_r:sysfs_ap_thermal:s0
+
+# Battery temperature and the SIOP charging limit.
+genfscon sysfs /devices/platform/battery/power_supply/battery/temp u:object_r:sysfs_battery_thermal:s0
+genfscon sysfs /devices/platform/battery/power_supply/battery/siop_level u:object_r:sysfs_battery_thermal:s0
