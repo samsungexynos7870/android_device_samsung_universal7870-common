@@ -163,6 +163,7 @@ PRODUCT_PACKAGES += \
     libcamera_metadata_helper \
     libcsc \
     libhwjpeg \
+    libsensorlistener \
     libacryl \
     libGrallocWrapper \
     Camera2

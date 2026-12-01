@@ -59,8 +59,6 @@ blob_fixups: blob_fixups_user_type = {
             '60 0e 40 f9 82 0c 80 52 e4 03 00 32 e1 03 15 aa e3 03 14 aa 94 31 05 94',
             '600e40f9820c8052e4030032e10315aae3031faa94310594',
         ),
-    'vendor/lib/libsensorlistener.so': blob_fixup()
-        .add_needed('libshim_sensorndkbridge.so'),
     ('vendor/lib/libwvhidl.so', 'vendor/lib64/libwvhidl.so'): blob_fixup()
         .replace_needed('libprotobuf-cpp-lite.so', 'libprotobuf-cpp-lite-v29.so'),
     ('vendor/lib/mediadrm/libwvdrmengine.so', 'vendor/lib64/mediadrm/libwvdrmengine.so'): blob_fixup()
