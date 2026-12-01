@@ -255,19 +255,19 @@ PRODUCT_PACKAGES += \
 
 # DRM - AIDL for Android 15
 PRODUCT_PACKAGES += \
-    android.hardware.drm-service.clearkey
+    android.hardware.drm-service.clearkey \
+    android.hardware.drm-service.widevine.universal7870
 
-# The Widevine HAL itself is a prebuilt blob and is linked against
-# the vendor variants of drm@1.0/1.1/1.2, but on A15 only 1.4 vendor is kept
-# for compatibility (like universal9611-common). Init rc files for widevine
-# are now handled by AIDL.
+# The Widevine engine, OEMCrypto and the Samsung key provisioning HAL are
+# prebuilt blobs. The AIDL Widevine service above wraps
+# /vendor/lib/mediadrm/libwvdrmengine.so; the HIDL drm vendor libraries stay
+# packaged because the installed HIDL blobs link them.
 PRODUCT_PACKAGES += \
     android.hardware.drm@1.4.vendor
 
-# Init scripts for the prebuilt Widevine 1.2 service and for the Samsung
-# key provisioning HAL (vendor.wvkprov_server_hal).
+# Init script for the Samsung key provisioning HAL
+# (vendor.wvkprov_server_hal).
 PRODUCT_PACKAGES += \
-    android.hardware.drm@1.2-service.widevine.rc \
     vendor.samsung.hardware.security.widevine.keyprovisioning@1.0-service.rc
 
 # WideVine DRM setup
@@ -288,13 +288,12 @@ PRODUCT_PACKAGES += \
     FlipFlap
 
 # Gatekeeper
-# The hardware (TEE) gatekeeper requires a provisioned Root Encryption Key
-# (tlApiDeriveKeyWithREK), which is only established by RootPA against the
-# OEM/Trustonic Service Enabler and is therefore unavailable on custom
-# builds. Since the keymaster is already the software implementation, use
-# the software gatekeeper so lock screen credentials can be enrolled.
+# Source-built AIDL HAL talking to the Samsung gatekeeper trustlet through
+# MobiCore, ported from the universal7880 device tree. The trustlet wraps
+# its context records with the Root Encryption Key provisioned by the OEM;
+# enrollment fails with 0xbe30 if that key was never provisioned.
 PRODUCT_PACKAGES += \
-    android.hardware.gatekeeper@1.0-service.software
+    android.hardware.gatekeeper-service.universal7870
 
 # Power - AIDL libperfmgr for Android 15 (pixel variant, samsung-libperfmgr removed in LOS 21+)
 PRODUCT_PACKAGES += \

@@ -1,0 +1,29 @@
+cc_binary {
+    name: "android.hardware.gatekeeper-service.universal7870",
+    stem: "android.hardware.gatekeeper-service",
+    vendor: true,
+    relative_install_path: "hw",
+    compile_multilib: "64",
+    init_rc: ["gatekeeper.rc"],
+    srcs: [
+        "Trustlet.cpp",
+        "service.cpp",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+    header_libs: ["libhardware_headers"],
+    include_dirs: [
+        "hardware/samsung_slsi-linaro/exynos7870/mobicore/ClientLib/include",
+        "hardware/samsung_slsi-linaro/exynos7870/mobicore/ClientLib/include/GP",
+        "system/gatekeeper/include",
+    ],
+    shared_libs: [
+        "android.hardware.gatekeeper-V1-ndk",
+        "//hardware/samsung_slsi-linaro/exynos7870/mobicore/ClientLib:libMcClient",
+        "libbase",
+        "libbinder_ndk",
+    ],
+}
