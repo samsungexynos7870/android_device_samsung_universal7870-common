@@ -110,10 +110,6 @@ function blob_fixup() {
         ;;
 
 
-        vendor/lib/libsensorlistener.so)
-            # shim needed by camera lib
-            "${PATCHELF}" --add-needed "libshim_sensorndkbridge.so" "${2}"
-        ;;
         
         vendor/lib*/libwvhidl.so)
             # Replace protobuf with vndk29 compat lib both lib and lib64
