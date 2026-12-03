@@ -29,18 +29,6 @@ PRODUCT_SOONG_NAMESPACES += \
 # Product Characteristics
 PRODUCT_CHARACTERISTICS := phone
 
-# Dynamic partitions
-PRODUCT_USE_DYNAMIC_PARTITIONS := true
-# The non-A/B OTA initializes the single physical SYSTEM from super_empty.
-PRODUCT_BUILD_SUPER_PARTITION := false
-
-PRODUCT_PACKAGES += fastbootd
-
-# Copy the fstab into the first-stage ramdisk so logical system and vendor can
-# be mounted before /vendor is available.
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/rootdir/etc/fstab.samsungexynos7870:$(TARGET_COPY_OUT_RAMDISK)/system/etc/fstab.samsungexynos7870
-
 # Boot animation
 TARGET_BOOTANIMATION_PRELOAD := true
 TARGET_BOOTANIMATION_TEXTURE_CACHE := true

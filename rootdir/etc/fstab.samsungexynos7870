@@ -4,13 +4,11 @@
 # specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
 
 
-# Logical system and vendor live on the retrofit super partition.
-system                                             /system   ext4  ro,errors=panic,noload          wait,logical,first_stage_mount
-system                                             /system   erofs ro                              wait,logical,first_stage_mount
-vendor                                             /vendor   ext4  ro,errors=panic                 wait,logical,first_stage_mount
+# system and vendor partition will be early-mounted by kernel
+# /dev/block/platform/13540000.dwmmc0/by-name/SYSTEM	/system			ext4		ro,errors=panic		wait
 /dev/block/platform/13540000.dwmmc0/by-name/CACHE		/cache			ext4		noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic		wait,check
 /dev/block/platform/13540000.dwmmc0/by-name/CACHE		/cache			f2fs      	noatime,nosuid,nodev,noatime,inline_xattr                 									wait,check
-/dev/block/platform/13540000.dwmmc0/by-name/USERDATA	/data			ext4		noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic		wait,check,reservedsize=128M,length=-20480,fsverity
+/dev/block/platform/13540000.dwmmc0/by-name/USERDATA	/data			ext4		noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic		wait,check,reservedsize=128M,length=-20480
 /dev/block/platform/13540000.dwmmc0/by-name/USERDATA	/data			f2fs      	noatime,nosuid,nodev,discard,noatime,inline_xattr											wait,check,reservedsize=128M,length=-20480
 /dev/block/platform/13540000.dwmmc0/by-name/EFS			/mnt/vendor/efs	ext4		noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic		wait,check
 /dev/block/platform/13540000.dwmmc0/by-name/MISC			/misc		emmc		defaults								defaults

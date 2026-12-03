@@ -185,8 +185,6 @@ allow init hidl_base_hwservice:hwservice_manager add;
 
 unix_socket_connect(init, property, rild)
 
-allow init super_block_device:blk_file relabelto;
-
 # Thermal HAL CPU and charging sysfs ownership.
 allow init sysfs_devices_system_cpu:dir search;
 allow init sysfs_devices_system_cpu:file setattr;
