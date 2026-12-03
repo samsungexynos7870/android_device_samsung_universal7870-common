@@ -1,8 +1,9 @@
 genfscon proc /device-tree u:object_r:proc_dt_firmware:s0
 
+# The GSI system_ext labels the dirty byte sysctls as proc_dirty.
+# Labelling them here creates conflicting genfscon rules when
+# init compiles the policy at boot on a GSI.
 genfscon proc /sys/vm/dirty_ratio               u:object_r:proc_vm:s0
-genfscon proc /sys/vm/dirty_bytes               u:object_r:proc_vm:s0
-genfscon proc /sys/vm/dirty_background_bytes    u:object_r:proc_vm:s0
 genfscon proc /sys/vm/min_free_kbytes           u:object_r:proc_vm:s0
 
 genfscon proc /sys/vm/swappiness                u:object_r:proc_vm:s0
