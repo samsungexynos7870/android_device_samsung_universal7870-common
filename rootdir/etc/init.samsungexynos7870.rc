@@ -274,6 +274,17 @@ on boot
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/min_sample_time 40000
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/target_loads "75 1248000:85"
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/timer_slack 20000
+
+    # Mali DVFS and input booster tuning
+    write /sys/devices/11400000.mali/highspeed_load 55
+    write /sys/devices/11400000.mali/highspeed_clock 845
+    write /sys/devices/11400000.mali/js_ctx_scheduling_mode 1
+    write /sys/class/input_booster/touch/freq "2 1586000 1586000 0 0 1"
+    write /sys/class/input_booster/touch/freq "3 1482000 1482000 0 0 1"
+    write /sys/class/input_booster/touch/time "2 250 0 0"
+    write /sys/class/input_booster/touch/time "3 0 400 0"
+    write /sys/class/input_booster/multitouch/freq "1 1586000 1586000 0 0 1"
+    write /sys/class/input_booster/multitouch/freq "2 1482000 1482000 0 0 1"
 	
 	# MSP Core Status
     chown system system /sys/devices/system/cpu/cpu1/online

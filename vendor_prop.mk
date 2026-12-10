@@ -99,8 +99,13 @@ PRODUCT_PROPERTY_OVERRIDES += \
     wifi.direct.interface=p2p-dev-wlan0 \
     net.tethering.noprovisioning=true
 
-# Blur
+# Blur (disabled for Mali-T830 MP1)
 PRODUCT_PROPERTY_OVERRIDES += \
-   ro.surface_flinger.supports_background_blur=1 \
-   persist.sys.sf.disable_blurs=0 \
-   ro.sf.blurs_are_expensive=0
+   ro.surface_flinger.supports_background_blur=0 \
+   persist.sys.sf.disable_blurs=1 \
+   ro.sf.blurs_are_expensive=1
+
+# Fixed 60Hz panel
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.surface_flinger.enable_frame_rate_override=false \
+    ro.surface_flinger.use_content_detection_for_refresh_rate=false

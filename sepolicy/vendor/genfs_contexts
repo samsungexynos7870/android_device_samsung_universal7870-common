@@ -55,6 +55,9 @@ genfscon sysfs /class/secgpio_check/secgpio_check_all/checked_sleepGPIO     u:ob
 genfscon sysfs /class/input_booster/level   u:object_r:sysfs_input:s0
 genfscon sysfs /class/input_booster/head    u:object_r:sysfs_input:s0
 genfscon sysfs /class/input_booster/tail    u:object_r:sysfs_input:s0
+genfscon sysfs /devices/virtual/input_booster/touch/freq      u:object_r:sysfs_input:s0
+genfscon sysfs /devices/virtual/input_booster/touch/time      u:object_r:sysfs_input:s0
+genfscon sysfs /devices/virtual/input_booster/multitouch/freq u:object_r:sysfs_input:s0
 
 # Swap
 genfscon sysfs /devices/virtual/block/vnswap0   u:object_r:sysfs_sswap:s0
@@ -100,6 +103,9 @@ genfscon sysfs /devices/virtual/net/rmnet2 u:object_r:sysfs_net:s0
 genfscon sysfs /devices/virtual/net/rmnet3 u:object_r:sysfs_net:s0
 genfscon sysfs /devices/14830000.decon_fb  u:object_r:sysfs_graphics:s0
 genfscon sysfs /devices/14800000.dsim      u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/11400000.mali/highspeed_load         u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/11400000.mali/highspeed_clock        u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/11400000.mali/js_ctx_scheduling_mode u:object_r:sysfs_graphics:s0
 
 # video4linux
 genfscon sysfs /devices/12800000.mfc0/video4linux   u:object_r:sysfs_v4l:s0
