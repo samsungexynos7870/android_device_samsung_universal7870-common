@@ -289,12 +289,13 @@ PRODUCT_PACKAGES += \
     FlipFlap
 
 # Gatekeeper
-# Source-built AIDL HAL talking to the Samsung gatekeeper trustlet through
-# MobiCore, ported from the universal7880 device tree. The trustlet wraps
-# its context records with the Root Encryption Key provisioned by the OEM;
-# enrollment fails with 0xbe30 if that key was never provisioned.
+# The hardware (TEE) gatekeeper requires a provisioned Root Encryption Key
+# (tlApiDeriveKeyWithREK), which is only established by RootPA against the
+# OEM/Trustonic Service Enabler and is therefore unavailable on custom
+# builds. Since the keymaster is already the software implementation, use
+# the software gatekeeper so lock screen credentials can be enrolled.
 PRODUCT_PACKAGES += \
-    android.hardware.gatekeeper-service.universal7870
+    android.hardware.gatekeeper@1.0-service.software
 
 # Power - AIDL libperfmgr for Android 15 (pixel variant, samsung-libperfmgr removed in LOS 21+)
 PRODUCT_PACKAGES += \
