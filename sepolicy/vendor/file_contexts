@@ -70,7 +70,7 @@
 /dev/vfsspi                  u:object_r:fingerprint_device:s0
 
 # TFA98xx amplifier
-/dev/i2c-0                   u:object_r:amplifier_device:s0
+/dev/i2c-20                  u:object_r:amplifier_device:s0
 
 # Knox status
 /dev/knox_kap                u:object_r:knox_device:s0

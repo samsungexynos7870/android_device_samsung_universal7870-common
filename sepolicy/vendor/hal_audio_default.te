@@ -31,3 +31,5 @@ wakelock_use(hal_audio_default)
 
 get_prop(hal_audio_default, vendor_audio_prop)
 
+# TFA98xx amplifier I2C control
+allow hal_audio_default amplifier_device:chr_file rw_file_perms;
