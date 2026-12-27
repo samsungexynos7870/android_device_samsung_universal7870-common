@@ -744,6 +744,9 @@ setprop sys.usb.ffs.aio_compat 1
     # Fastcharge switch
     chown system radio /sys/class/sec/switch/afc_disable
 
+    # Lineage Health charging control
+    chown system system /sys/class/power_supply/battery/charging_enabled
+
     chmod 760	/sys/bus/iio/devices/iio:device2/buffer
     chmod 760	/sys/bus/iio/devices/iio:device2/buffer/enable
     chmod 760	/sys/bus/iio/devices/iio:device2/buffer/length
