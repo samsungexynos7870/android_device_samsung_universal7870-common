@@ -193,3 +193,5 @@ allow init sysfs_devices_system_cpu:file setattr;
 allow init sysfs_battery:dir search;
 allow init sysfs_battery:lnk_file read;
 allow init sysfs_battery_thermal:file { getattr setattr };
+allow init sysfs_battery_writable:file setattr;
+allow init sysfs_sec_switch_writable:file setattr;
